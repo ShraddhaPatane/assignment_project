@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Submit Assignment</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(-45deg, #667eea, #764ba2, #6dd5fa, #2980b9);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            width: 480px;
+            padding: 40px;
+            border-radius: 18px;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(14px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+            text-align: center;
+            color: white;
+        }
+
+        .icon {
+            font-size: 50px;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            margin-bottom: 25px;
+            letter-spacing: 0.5px;
+        }
+
+        form {
+            text-align: left;
+        }
+
+        label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 11px;
+            margin-top: 6px;
+            margin-bottom: 16px;
+            border-radius: 10px;
+            border: none;
+            outline: none;
+            font-size: 15px;
+        }
+
+        input[type="file"] {
+            background: white;
+            color: black;
+            padding: 8px;
+        }
+
+        input:focus, textarea:focus {
+            box-shadow: 0 0 0 2px #ffd369;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #ffd369;
+            color: black;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #ffb400;
+            transform: translateY(-2px);
+        }
+
+        .link {
+            margin-top: 18px;
+            display: block;
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .link:hover {
+            color: #ffd369;
+        }
+
+        @media(max-width: 500px) {
+            .container {
+                width: 90%;
+                padding: 25px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="icon">📤</div>
+    <h2>Submit Assignment</h2>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Upload Assignment</button>
+    </form>
+
+    <a class="link" href="{% url 'assignment_list' %}">
+        📚 View Submissions
+    </a>
+
+</div>
+
+</body>
+</html>

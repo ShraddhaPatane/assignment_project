@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Assignment Submissions</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #e0e7ff, #f1f5f9);
+            padding: 40px 15px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 760px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 18px;
+            border-radius: 14px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            transition: 0.3s;
+            border-left: 5px solid #2563eb;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+        }
+
+        .title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        .meta {
+            margin-top: 6px;
+            color: #64748b;
+        }
+
+        .download {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 8px 15px;
+            background: #16a34a;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .download:hover {
+            background: #15803d;
+        }
+
+        .top-link {
+            display: block;
+            text-align: center;
+            margin-bottom: 30px;
+            text-decoration: none;
+            color: white;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            padding: 12px;
+            border-radius: 12px;
+            width: 240px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .top-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .empty {
+            text-align: center;
+            color: #64748b;
+            margin-top: 50px;
+            font-size: 16px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<a class="top-link" href="{% url 'submit_assignment' %}">
+    ➕ Submit New Assignment
+</a>
+
+<h2>📚 Assignment Submissions</h2>
+
+<div class="container">
+
+    {% for a in assignments %}
+    <div class="card">
+        <div class="title">{{ a.title }}</div>
+        <div class="meta">👤 {{ a.username }}</div>
+        <a class="download" href="{{ a.document.url }}">
+            ⬇ Download File
+        </a>
+    </div>
+    {% empty %}
+    <div class="empty">No assignments submitted yet</div>
+    {% endfor %}
+
+</div>
+
+</body>
+</html>
